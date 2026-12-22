@@ -36,7 +36,7 @@ export interface Project {
   screenshot: string;
   screenshotAlt: string;
   techStack: string[];
-  repositoryUrl: string;
+  repositoryUrl?: string;
   demoUrl?: string;
   featured: boolean;
   lastFetchedAt: string;
@@ -141,7 +141,7 @@ export const projects: Project[] = [
     name: "MLX Audio Transcriptor",
     description: "wav/mp3をドラッグ&ドロップで文字起こしし、*.mdで出力するMacアプリ",
     purpose: "Apple Silicon上でローカル音声文字起こしを手軽に実行するためのMacアプリ。",
-    screenshot: "/images/generated/app-mlx-audio-transcriptor.png",
+    screenshot: "/images/generated/app-mlx-audio-transcriptor.jpg",
     screenshotAlt: "音声ファイルをAIで文字起こししてMarkdownに出力するMacアプリの画面",
     techStack: ["macOS", "Python", "mlx-whisper", "VAD"],
     repositoryUrl: "https://github.com/TatsuyaKakamu/mlx-audio-transcriptor",
@@ -152,7 +152,7 @@ export const projects: Project[] = [
     name: "Photographer Demo Site",
     description: "自動車写真家向けの高級感あるポートフォリオデモサイト。シーン別ギャラリー、見積もり、フォーム挙動シミュレーションを備える。",
     purpose: "Web サイト制作の事例として、写真家向けポートフォリオの UI / 機能をまとめた公開デモ。",
-    screenshot: "/images/generated/website-photographer-demo.png",
+    screenshot: "/images/generated/website-photographer-demo.jpg",
     screenshotAlt: "自動車写真家向けポートフォリオサイト制作実績の紹介サムネイル",
     techStack: ["JavaScript", "CSS", "HTML", "Node.js"],
     repositoryUrl: "https://github.com/TatsuyaKakamu/photographer_demo_site",
@@ -164,10 +164,9 @@ export const projects: Project[] = [
     name: "ならべて分割",
     description: "Instagram投稿用に写真を4:5 / 1:1 / 2:3へ変換し、画像ごとに1〜3分割して投稿順どおり保存できるiPhoneアプリ。",
     purpose: "テンプレートや加工なしで、カルーセル投稿前の写真分割と順番ミス防止だけを素早く行う軽量ツール。App Storeで公開中。",
-    screenshot: "/images/generated/app-carousel-split-ios.png",
+    screenshot: "/images/generated/app-carousel-split-ios.jpg",
     screenshotAlt: "ならべて分割アプリのホーム・編集・プレビュー画面。出力比率と分割枚数を選んでInstagram投稿用に写真を分割する流れ",
     techStack: ["iOS", "SwiftUI", "Share Extension", "AdMob"],
-    repositoryUrl: "https://github.com/TatsuyaKakamu/carousel_split_ios",
     demoUrl: "https://apps.apple.com/jp/app/id6783678570",
     featured: true,
     lastFetchedAt: "2026-07-16T00:00:00+09:00"

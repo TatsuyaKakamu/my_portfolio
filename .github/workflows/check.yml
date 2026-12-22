@@ -1,0 +1,57 @@
+name: Check pull request
+
+# マージ前にビルドを確かめる。公開はしない（公開は deploy.yml）。
+# できた画面は、実行結果の Artifacts の「site-preview」にある。
+# パスが /my_portfolio/ で始まるため、展開したフォルダを HTTP サーバーで配信して見る。
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build with Astro
+        run: npm run build
+
+      - name: Type check
+        id: types
+        continue-on-error: true
+        run: npx astro check
+
+      # サイトは /my_portfolio/ の下で動くため、同じ階層にそろえる
+      - name: Arrange preview files
+        run: mkdir preview && mv dist preview/my_portfolio
+
+      - name: Upload preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-preview
+          path: preview
+          retention-days: 7
+
+      # 型エラーがあっても画面は見られるように、失敗にするのは最後
+      - name: Fail on type errors
+        if: steps.types.outcome == 'failure'
+        run: exit 1

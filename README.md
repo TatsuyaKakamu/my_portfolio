@@ -10,10 +10,11 @@ Tatsuya Kakamu の個人活動をまとめるポートフォリオサイトで�
 
 - Astro による静的ポートフォリオサイト (GitHub Pages へ GitHub Actions で自動デプロイ)
 - Home / Apps & Websites / Security / Photography / Training / About の1ページ構成
-- アプリ開発・Web 制作実績のカード表示
+- カメラの絞りが開閉して写真が入れ替わるファーストビュー（停止ボタンつき）
+- アプリ開発・Web 制作実績の表示
 - TÜV SÜD の IEC 62443 Foundation 資格情報表示
 - 代表写真のギャラリー表示
-- 総継続習慣を表示するトレーニングセクション
+- 総継続習慣と月ごとのトレーニング時間を表示するトレーニングセクション
 - アプリ向けプライバシーポリシーページ
 - レスポンシブ対応
 - CSS Variables による活動領域ごとのテーマカラー管理
@@ -21,10 +22,9 @@ Tatsuya Kakamu の個人活動をまとめるポートフォリオサイトで�
 
 ## 技術スタック
 
-- Astro 5
+- Astro 7
 - TypeScript
 - CSS
-- Lucide Astro Icons
 
 ## セットアップ
 
@@ -58,7 +58,10 @@ npm run preview
 
 ```text
 .
+├── CONTENTS.md              # サイトに載せる文章
+├── DESIGN.md                # デザインの決まりと公開前の確認
 ├── public/
+│   ├── favicon.svg
 │   └── images/              # サイトで使う画像
 ├── requirement/
 │   └── portfolio_requirements.md
@@ -68,18 +71,24 @@ npm run preview
 │   ├── strava-bootstrap.mjs # 初回手動実行用 (全履歴から training-data.json を生成)
 │   └── strava-update-monthly.mjs  # 月次差分更新 (cron 用、先月分のみ取得)
 ├── src/
-│   ├── components/          # Astro コンポーネント
+│   ├── assets/fonts/        # 見出しの書体（使う文字だけに絞ったもの）
 │   ├── data/
 │   │   ├── portfolio.ts     # プロフィール・実績・資格・写真・トレーニングデータ
 │   │   └── training-data.json  # Strava 集計値 (スクリプトが書き換える)
+│   ├── layouts/
+│   │   └── Base.astro       # 全ページ共通の head とフッター
 │   ├── lib/
-│   │   └── asset.ts         # `BASE_URL` を考慮した画像パスヘルパー
+│   │   ├── asset.ts         # `BASE_URL` を考慮した画像パスヘルパー
+│   │   ├── iris.ts          # ファーストビューの絞りの動き
+│   │   ├── pseudo-training.ts # トレーニング時間の擬似データ
+│   │   └── streak.ts        # 総継続習慣の期間計算
 │   ├── pages/
 │   │   ├── index.astro      # トップページ
 │   │   └── privacy.astro    # アプリ向けプライバシーポリシー
 │   └── styles/
 │       └── global.css       # 全体スタイル
 ├── .github/workflows/
+│   ├── check.yml            # プルリクエストでビルドを確認（公開はしない）
 │   ├── deploy.yml           # main への push で GitHub Pages にデプロイ
 │   └── update-strava.yml    # Strava 集計値の手動更新用ワークフロー
 ├── astro.config.mjs
@@ -111,7 +120,7 @@ npm run preview
 
 ### Strava 連携
 
-Strava/Garmin 連携は現在停止中です。サイト上の Training セクションでは、`training-data.json` の集計カードやグラフは非表示にし、総継続習慣のみを表示しています。
+Strava/Garmin 連携は現在停止中です。サイト上の Training セクションでは、総継続習慣は `training-data.json` の開始日から計算し、月ごとのトレーニング時間などの数値は `src/lib/pseudo-training.ts` の擬似データを表示しています。
 
 再開に備えて、Strava API から `src/data/training-data.json` を生成・更新するスクリプトと手動実行用ワークフローは残しています。
 
